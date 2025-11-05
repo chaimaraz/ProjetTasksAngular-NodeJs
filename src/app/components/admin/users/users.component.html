@@ -1,0 +1,591 @@
+<div class="container-fluid">
+    <div class="d-flex align-items-center flex-wrap pb-3 border-bottom">
+      <div class="card-action card-tabs mb-3 mr-auto pr-3">
+        <ul class="nav nav-tabs tabs-lg" id="ListViewTabLink">
+          <li class="nav-item">
+            <a href="javascript:void(0)" class="nav-link" [class.active]="activeTab === 'navpills-1'" 
+               (click)="setActiveTab('navpills-1')">
+              <span>{{ allUsers.length }}</span>Tous les utilisateurs
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="javascript:void(0)" class="nav-link" [class.active]="activeTab === 'navpills-2'" 
+               (click)="setActiveTab('navpills-2')">
+              <span>{{ employees.length }}</span>Employés
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="javascript:void(0)" class="nav-link" [class.active]="activeTab === 'navpills-3'" 
+               (click)="setActiveTab('navpills-3')">
+              <span>{{ supportAgents.length }}</span>Agent de Support
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="javascript:void(0)" class="nav-link" [class.active]="activeTab === 'navpills-4'" 
+               (click)="setActiveTab('navpills-4')">
+              <span>{{ administrators.length }}</span>Administrateurs
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <a (click)="addNewUser()" class="btn btn-primary rounded cursor-pointer">Nouvel utilisateur</a>
+        
+        <ul class="grid-tabs nav nav-tabs mb-0">
+          <li class="nav-item">
+            <a href="javascript:void(0)" class="nav-link" [class.active]="viewMode === 'list'" (click)="setViewMode('list')">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3.99976 7H19.9998C20.7954 7 21.5585 6.68393 22.1211 6.12132C22.6837 5.55871 22.9998 4.79565 22.9998 4C22.9998 3.20435 22.6837 2.44129 22.1211 1.87868C21.5585 1.31607 20.7954 1 19.9998 1H3.99976C3.20411 1 2.44104 1.31607 1.87844 1.87868C1.31583 2.44129 0.999756 3.20435 0.999756 4C0.999756 4.79565 1.31583 5.55871 1.87844 6.12132C2.44104 6.68393 3.20411 7 3.99976 7Z" [attr.fill]="viewMode === 'list' ? '#2953E8' : '#CBCBCB'"/>
+                <path d="M19.9998 9H3.99976C3.20411 9 2.44104 9.31607 1.87844 9.87868C1.31583 10.4413 0.999756 11.2044 0.999756 12C0.999756 12.7956 1.31583 13.5587 1.87844 14.1213C2.44104 14.6839 3.20411 15 3.99976 15H19.9998C20.7954 15 21.5585 14.6839 22.1211 14.1213C22.6837 13.5587 22.9998 12.7956 22.9998 12C22.9998 11.2044 22.6837 10.4413 22.1211 9.87868C21.5585 9.31607 20.7954 9 19.9998 9Z" [attr.fill]="viewMode === 'list' ? '#2953E8' : '#CBCBCB'"/>
+                <path d="M19.9998 17H3.99976C3.20411 17 2.44104 17.3161 1.87844 17.8787C1.31583 18.4413 0.999756 19.2044 0.999756 20C0.999756 20.7956 1.31583 21.5587 1.87844 22.1213C2.44104 22.6839 3.20411 23 3.99976 23H19.9998C20.7954 23 21.5585 22.6839 22.1211 22.1213C22.6837 21.5587 22.9998 20.7956 22.9998 20C22.9998 19.2044 22.6837 18.4413 22.1211 17.8787C21.5585 17.3161 20.7954 17 19.9998 17Z" [attr.fill]="viewMode === 'list' ? '#2953E8' : '#CBCBCB'"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+      
+    </div>
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="tab-content">
+          <!-- Vue liste -->
+          <div class="tab-pane show active" id="list">
+            <div class="tab-content">
+              <!-- Tous les utilisateurs -->
+              <div class="tab-pane fade" [class.show]="activeTab === 'navpills-1'" [class.active]="activeTab === 'navpills-1'" id="navpills-1" role="tabpanel">
+                <div class="table-responsive card-table rounded table-hover fs-14">
+                    <div class="table-responsive card-table rounded table-hover fs-14">
+                        <table class="table border-no display mb-4 dataTablesCard project-bx">
+                          <thead>
+                            <tr>
+                              <th>Utilisateur</th>
+                              <th>Informations</th>
+                              <th>Position</th>
+                              <th>Action</th>
+                              <th></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let user of allUsers">
+                              <td>
+                                <div>
+                                  <p class="text-primary mb-sm-2 mb-0">#user {{ user._id }}</p>
+                                  <h4 class="title font-w600 mb-2">
+                                    <a href="javascript:void(0)" class="text-black">{{ user.nom }} {{ user.prenom }}</a>
+                                  </h4>
+                                  <div class="text-dark text-nowrap">
+                                    <i class="fa fa-calendar-o mr-3" aria-hidden="true"></i>
+                                  </div>
+                                </div>
+                              </td>
+                              <td>
+                                <div class="d-flex align-items-center">
+                                  <span class="bolt-icon mr-sm-3 mr-2"><i class="fa fa-bolt" aria-hidden="true"></i></span>
+                                  <div>
+                                    <p class="mb-sm-1 mb-0 text-dark">{{ user.poste }}</p>
+                                    <span class="text-black font-w600 text-nowrap">{{ user.email }}</span>
+                                  </div>
+                                </div>
+                              </td>
+                              <td>
+                                <div class="d-flex align-items-center">
+                                  <div>
+                                    <p class="mb-sm-1 mb-0 text-dark">Rôle</p>
+                                    <span class="text-black font-w600 text-nowrap">{{ user.role }}</span>
+                                  </div>
+                                </div>
+                              </td>
+                              <td>
+                                <a href="javascript:void(0)" 
+                                  [class.btn-success]="user.status" 
+                                  [class.btn-danger]="!user.status"
+                                  class="btn d-block rounded"
+                                  (click)="updateUserStatus(user._id, user.status)">
+                                  {{ user.status ? 'Actif' : 'Inactif' }}
+                                </a>
+                              </td>
+                              <td>
+                                <div class="dropdown">
+                                  <a href="javascript:void(0)" data-toggle="dropdown" aria-expanded="false">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                      <path d="M12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12C11 12.5523 11.4477 13 12 13Z" stroke="#575757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                      <path d="M12 6C12.5523 6 13 5.55228 13 5C13 4.44772 12.5523 4 12 4C11.4477 4 11 4.44772 11 5C11 5.55228 11.4477 6 12 6Z" stroke="#575757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                      <path d="M12 20C12.5523 20 13 19.5523 13 19C13 18.4477 12.5523 18 12 18C11.4477 18 11 18.4477 11 19C11 19.5523 11.4477 20 12 20Z" stroke="#575757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                  </a>
+                                  <div class="dropdown-menu dropdown-menu-right">
+                                    <a class="dropdown-item" (click)="editUser(user._id)">Modifier</a>
+                                    <a class="dropdown-item" (click)="deleteUser(user._id)">Supprimer</a>
+                                  </div>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                </div>
+              </div>
+              
+              <!-- Employés -->
+              <div class="tab-pane fade" [class.show]="activeTab === 'navpills-2'" [class.active]="activeTab === 'navpills-2'" id="navpills-2" role="tabpanel">
+                <div class="table-responsive card-table rounded table-hover fs-14">
+                    <table class="table border-no display mb-4 dataTablesCard project-bx">
+                      <thead>
+                        <tr>
+                          <th>Utilisateur</th>
+                          <th>Informations</th>
+                          <th>Position</th>
+                          <th>Action</th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let user of employees">
+                          <td>
+                            <div>
+                              <p class="text-primary mb-sm-2 mb-0">#user {{ user._id }}</p>
+                              <h4 class="title font-w600 mb-2">
+                                <a href="javascript:void(0)" class="text-black">{{ user.nom }} {{ user.prenom }}</a>
+                              </h4>
+                              <div class="text-dark text-nowrap">
+                                <i class="fa fa-calendar-o mr-3" aria-hidden="true"></i>
+                              </div>
+                            </div>
+                          </td>
+                          <td>
+                            <div class="d-flex align-items-center">
+                              <span class="bolt-icon mr-sm-3 mr-2"><i class="fa fa-bolt" aria-hidden="true"></i></span>
+                              <div>
+                                <p class="mb-sm-1 mb-0 text-dark">{{ user.poste }}</p>
+                                <span class="text-black font-w600 text-nowrap">{{ user.email }}</span>
+                              </div>
+                            </div>
+                          </td>
+                          <td>
+                            <div class="d-flex align-items-center">
+                              <div>
+                                <p class="mb-sm-1 mb-0 text-dark">Rôle</p>
+                                <span class="text-black font-w600 text-nowrap">{{ user.role }}</span>
+                              </div>
+                            </div>
+                          </td>
+                          <td>
+                            <a href="javascript:void(0)" 
+                              [class.btn-success]="user.status" 
+                              [class.btn-danger]="!user.status"
+                              class="btn d-block rounded"
+                              (click)="updateUserStatus(user._id, user.status)">
+                              {{ user.status ? 'Actif' : 'Inactif' }}
+                            </a>
+                          </td>
+                          <td>
+                            <div class="dropdown">
+                              <a href="javascript:void(0)" data-toggle="dropdown" aria-expanded="false">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12C11 12.5523 11.4477 13 12 13Z" stroke="#575757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                  <path d="M12 6C12.5523 6 13 5.55228 13 5C13 4.44772 12.5523 4 12 4C11.4477 4 11 4.44772 11 5C11 5.55228 11.4477 6 12 6Z" stroke="#575757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                  <path d="M12 20C12.5523 20 13 19.5523 13 19C13 18.4477 12.5523 18 12 18C11.4477 18 11 18.4477 11 19C11 19.5523 11.4477 20 12 20Z" stroke="#575757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                </svg>
+                              </a>
+                              <div class="dropdown-menu dropdown-menu-right">
+                                <a class="dropdown-item" (click)="editUser(user._id)">Modifier</a>
+                                <a class="dropdown-item" (click)="deleteUser(user._id)">Supprimer</a>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+              </div>
+              
+              <!-- Agents de support -->
+              <div class="tab-pane fade" [class.show]="activeTab === 'navpills-3'" [class.active]="activeTab === 'navpills-3'" id="navpills-3" role="tabpanel">
+                <div class="table-responsive card-table rounded table-hover fs-14">
+                    <table class="table border-no display mb-4 dataTablesCard project-bx">
+                      <thead>
+                        <tr>
+                          <th>Utilisateur</th>
+                          <th>Informations</th>
+                          <th>Position</th>
+                          <th>Action</th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let user of supportAgents">
+                          <td>
+                            <div>
+                              <p class="text-primary mb-sm-2 mb-0">#user {{ user._id }}</p>
+                              <h4 class="title font-w600 mb-2">
+                                <a href="javascript:void(0)" class="text-black">{{ user.nom }} {{ user.prenom }}</a>
+                              </h4>
+                              <div class="text-dark text-nowrap">
+                                <i class="fa fa-calendar-o mr-3" aria-hidden="true"></i>
+                              </div>
+                            </div>
+                          </td>
+                          <td>
+                            <div class="d-flex align-items-center">
+                              <span class="bolt-icon mr-sm-3 mr-2"><i class="fa fa-bolt" aria-hidden="true"></i></span>
+                              <div>
+                                <p class="mb-sm-1 mb-0 text-dark">{{ user.poste }}</p>
+                                <span class="text-black font-w600 text-nowrap">{{ user.email }}</span>
+                              </div>
+                            </div>
+                          </td>
+                          <td>
+                            <div class="d-flex align-items-center">
+                              <div>
+                                <p class="mb-sm-1 mb-0 text-dark">Rôle</p>
+                                <span class="text-black font-w600 text-nowrap">{{ user.role }}</span>
+                              </div>
+                            </div>
+                          </td>
+                          <td>
+                            <a href="javascript:void(0)" 
+                              [class.btn-success]="user.status" 
+                              [class.btn-danger]="!user.status"
+                              class="btn d-block rounded"
+                              (click)="updateUserStatus(user._id, user.status)">
+                              {{ user.status ? 'Actif' : 'Inactif' }}
+                            </a>
+                          </td>
+                          <td>
+                            <div class="dropdown">
+                              <a href="javascript:void(0)" data-toggle="dropdown" aria-expanded="false">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12C11 12.5523 11.4477 13 12 13Z" stroke="#575757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                  <path d="M12 6C12.5523 6 13 5.55228 13 5C13 4.44772 12.5523 4 12 4C11.4477 4 11 4.44772 11 5C11 5.55228 11.4477 6 12 6Z" stroke="#575757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                  <path d="M12 20C12.5523 20 13 19.5523 13 19C13 18.4477 12.5523 18 12 18C11.4477 18 11 18.4477 11 19C11 19.5523 11.4477 20 12 20Z" stroke="#575757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                </svg>
+                              </a>
+                              <div class="dropdown-menu dropdown-menu-right">
+                                <a class="dropdown-item" (click)="editUser(user._id)">Modifier</a>
+                                <a class="dropdown-item" (click)="deleteUser(user._id)">Supprimer</a>
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+              </div>
+              
+              <!-- Administrateurs -->
+              <div class="tab-pane fade" [class.show]="activeTab === 'navpills-4'" [class.active]="activeTab === 'navpills-4'" id="navpills-4" role="tabpanel">
+                <!-- Ajout d'un bloc pour les administrateurs qui était manquant -->
+                <div class="table-responsive card-table rounded table-hover fs-14">
+                  <table class="table border-no display mb-4 dataTablesCard project-bx">
+                    <thead>
+                      <tr>
+                        <th>Utilisateur</th>
+                        <th>Informations</th>
+                        <th>Position</th>
+                        <th>Action</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let user of administrators">
+                        <td>
+                          <div>
+                            <p class="text-primary mb-sm-2 mb-0">#user {{ user._id }}</p>
+                            <h4 class="title font-w600 mb-2">
+                              <a href="javascript:void(0)" class="text-black">{{ user.nom }} {{ user.prenom }}</a>
+                            </h4>
+                            <div class="text-dark text-nowrap">
+                              <i class="fa fa-calendar-o mr-3" aria-hidden="true"></i>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <div class="d-flex align-items-center">
+                            <span class="bolt-icon mr-sm-3 mr-2"><i class="fa fa-bolt" aria-hidden="true"></i></span>
+                            <div>
+                              <p class="mb-sm-1 mb-0 text-dark">{{ user.poste }}</p>
+                              <span class="text-black font-w600 text-nowrap">{{ user.email }}</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <div class="d-flex align-items-center">
+                            <div>
+                              <p class="mb-sm-1 mb-0 text-dark">Rôle</p>
+                              <span class="text-black font-w600 text-nowrap">{{ user.role }}</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <a href="javascript:void(0)" 
+                            [class.btn-success]="user.status" 
+                            [class.btn-danger]="!user.status"
+                            class="btn d-block rounded"
+                            (click)="updateUserStatus(user._id, user.status)">
+                            {{ user.status ? 'Actif' : 'Inactif' }}
+                          </a>
+                        </td>
+                        <td>
+                          <div class="dropdown">
+                            <a href="javascript:void(0)" data-toggle="dropdown" aria-expanded="false">
+                              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 13C12.5523 13 13 12.5523 13 12C13 11.4477 12.5523 11 12 11C11.4477 11 11 11.4477 11 12C11 12.5523 11.4477 13 12 13Z" stroke="#575757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                <path d="M12 6C12.5523 6 13 5.55228 13 5C13 4.44772 12.5523 4 12 4C11.4477 4 11 4.44772 11 5C11 5.55228 11.4477 6 12 6Z" stroke="#575757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                <path d="M12 20C12.5523 20 13 19.5523 13 19C13 18.4477 12.5523 18 12 18C11.4477 18 11 18.4477 11 19C11 19.5523 11.4477 20 12 20Z" stroke="#575757" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                              </svg>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right">
+                              <a class="dropdown-item" (click)="editUser(user._id)">Modifier</a>
+                              <a class="dropdown-item" (click)="deleteUser(user._id)">Supprimer</a>
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+
+<div class="modal-overlay" *ngIf="showUserFormModal" (click)="closeModals()">
+  <div class="modal-content rounded-4 border-0 shadow-lg" (click)="stopPropagation($event)" style="max-width: 700px;">
+   
+    <div class="modal-header bg-light py-3 border-0 rounded-top-4">
+      <h4 class="modal-title fw-bold d-flex align-items-center">
+        <i class="fas fa-user-circle me-2 text-primary"></i>
+        {{ formMode === 'add' ? 'Ajouter un nouvel utilisateur' : 'Modifier l\'utilisateur' }}
+      </h4>
+      <button type="button"  (click)="closeModals()">  <span>&times;</span></button>
+    </div>
+    
+
+    <div class="status-banner p-2 text-white bg-primary">
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="fw-medium">
+          {{ formMode === 'add' ? 'Création d\'un nouveau compte utilisateur' : 'Modification des informations utilisateur' }}
+        </span>
+        <span>
+          <i class="fas {{ formMode === 'add' ? 'fa-plus-circle' : 'fa-edit' }}"></i>
+        </span>
+      </div>
+    </div>
+
+    <div class="modal-body p-4">
+      <form [formGroup]="userForm" class="needs-validation">
+        <!-- Informations personnelles -->
+        <div class="mb-4">
+          <h6 class="text-muted mb-3 pb-2 border-bottom">
+            <i class="fas fa-id-card me-2"></i> Informations personnelles
+          </h6>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="nom" class="form-label fw-medium text-muted">Nom</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">
+                    <i class="fas fa-user text-primary"></i>
+                  </span>
+                  <input type="text" id="nom" class="form-control border-start-0 form-control-lg ps-0" 
+                         formControlName="nom" placeholder="Entrez le nom"
+                         [class.is-invalid]="userForm.get('nom')?.invalid && userForm.get('nom')?.touched">
+                </div>
+                <div class="invalid-feedback">{{ getFormControlError('nom') }}</div>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="prenom" class="form-label fw-medium text-muted">Prénom</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">
+                    <i class="fas fa-user text-primary"></i>
+                  </span>
+                  <input type="text" id="prenom" class="form-control border-start-0 form-control-lg ps-0"
+                         formControlName="prenom" placeholder="Entrez le prénom"
+                         [class.is-invalid]="userForm.get('prenom')?.invalid && userForm.get('prenom')?.touched">
+                </div>
+                <div class="invalid-feedback">{{ getFormControlError('prenom') }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        
+        <div class="mb-4">
+          <h6 class="text-muted mb-3 pb-2 border-bottom">
+            <i class="fas fa-lock me-2"></i> Informations de compte
+          </h6>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="email" class="form-label fw-medium text-muted">Email</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">
+                    <i class="fas fa-envelope text-primary"></i>
+                  </span>
+                  <input type="email" id="email" class="form-control border-start-0 form-control-lg ps-0"
+                         formControlName="email" placeholder="exemple@email.com"
+                         [class.is-invalid]="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+                </div>
+                <div class="invalid-feedback">{{ getFormControlError('email') }}</div>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="password" class="form-label fw-medium text-muted">
+                  {{ formMode === 'add' ? 'Mot de passe' : 'Nouveau mot de passe (optionnel)' }}
+                </label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">
+                    <i class="fas fa-key text-primary"></i>
+                  </span>
+                  <input type="password" id="password" class="form-control border-start-0 form-control-lg ps-0"
+                         formControlName="password" placeholder="Entrez un mot de passe"
+                         [class.is-invalid]="userForm.get('password')?.invalid && userForm.get('password')?.touched">
+                </div>
+                <div class="invalid-feedback">{{ getFormControlError('password') }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mb-4">
+          <h6 class="text-muted mb-3 pb-2 border-bottom">
+            <i class="fas fa-briefcase me-2"></i> Informations professionnelles
+          </h6>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="poste" class="form-label fw-medium text-muted">Poste</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">
+                    <i class="fas fa-id-badge text-primary"></i>
+                  </span>
+                  <input type="text" id="poste" class="form-control border-start-0 form-control-lg ps-0"
+                         formControlName="poste" placeholder="Entrez le poste"
+                         [class.is-invalid]="userForm.get('poste')?.invalid && userForm.get('poste')?.touched">
+                </div>
+                <div class="invalid-feedback">{{ getFormControlError('poste') }}</div>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="role" class="form-label fw-medium text-muted">Rôle</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light border-end-0">
+                    <i class="fas fa-user-tag text-primary"></i>
+                  </span>
+                  <select id="role" class="form-select border-start-0 form-select-lg ps-0" formControlName="role">
+                    <option value="" disabled selected>Sélectionnez un rôle</option>
+                    <option value="Employe">Employé</option>
+                    <option value="AgentSupport">Agent de Support</option>
+                    <option value="Administrateur">Administrateur</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+
+        <div>
+          <h6 class="text-muted mb-3 pb-2 border-bottom">
+            <i class="fas fa-cog me-2"></i> Paramètres du compte
+          </h6>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="form-group mb-3">
+                <label class="form-label fw-medium text-muted d-block mb-3">Statut du compte</label>
+                <div class="form-check d-flex align-items-center">
+                  <input type="checkbox" class="form-check-input me-2" id="status" formControlName="status">
+                  <label class="form-check-label fw-medium" for="status">
+                    {{ userForm.get('status')?.value ? 'Actif' : 'Inactif' }}
+                  </label>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="photo" class="form-label fw-medium text-muted mb-3">Photo de profil</label>
+                <div class="d-flex">
+                  <div class="me-3 text-center"  *ngIf="userForm.get('photo')?.value">
+                    <img   [src]="userService.getPhotoUrl(userForm.get('photo')?.value)"  alt="Preview" 
+                         class="rounded-circle border" style="height: 80px; width: 80px; object-fit: cover;">
+                  </div>
+                  <div *ngIf="!userForm.get('photo')?.value" class="me-3 text-center">
+                    <div class="rounded-circle bg-light border d-flex align-items-center justify-content-center"
+                         style="height: 80px; width: 80px;">
+                      <i class="fas fa-user fa-2x text-muted"></i>
+                    </div>
+                  </div>
+                  <div class="flex-grow-1">
+                    <div class="custom-file">
+                      <label for="photo" class="btn btn-outline-primary w-100 mb-2">
+                        <i class="fas fa-upload me-2"></i> Choisir une image
+                      </label>
+                      <input type="file" id="photo" class="d-none" (change)="onFileSelected($event)" accept="image/*">
+                      <small class="text-muted">Format recommandé: JPG, PNG</small>
+                    </div>
+                    
+                  
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer bg-light py-3 border-0 rounded-bottom-4">
+      <button type="button" class="btn btn-light btn-lg px-4" (click)="closeModals()">
+        <i class="fas fa-times me-2"></i> Annuler
+      </button>
+      <button type="button" class="btn btn-primary btn-lg px-4" (click)="formMode === 'add' ? saveUser() : updateUser()">
+        <i class="fas {{ formMode === 'add' ? 'fa-plus-circle' : 'fa-save' }} me-2"></i>
+        {{ formMode === 'add' ? 'Ajouter' : 'Enregistrer les modifications' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+  
+<div class="modal-overlay fade-in" *ngIf="showDeleteConfirmModal" (click)="closeModals()">
+  <div class="modal-content delete-modal" (click)="stopPropagation($event)">
+    <div class="modal-header border-0">
+      <h5 class="modal-title">Confirmation de suppression</h5>
+      <button type="button" class="close" (click)="closeModals()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body text-center pb-0">
+      <div class="warning-icon mb-4">
+        <i class="fa fa-exclamation-triangle fa-4x text-warning pulse"></i>
+      </div>
+      <h4 class="mb-3">Supprimer l'utilisateur ?</h4>
+      <p class="user-info mb-2">
+        <strong>{{ userToDelete?.nom }} {{ userToDelete?.prenom }}</strong>
+      </p>
+      <p class="user-role text-muted mb-4">{{ userToDelete?.role }} - {{ userToDelete?.email }}</p>
+      <div class="alert alert-danger">
+        <i class="fa fa-info-circle mr-2"></i>
+        Cette action est irréversible et supprimera définitivement toutes les données associées à cet utilisateur.
+      </div>
+    </div>
+    <div class="modal-footer border-0 d-flex justify-content-center pb-4">
+      <button type="button" class="btn btn-light px-4 mr-3" (click)="closeModals()">
+        <i class="fa fa-times mr-2"></i>Annuler
+      </button>
+      <button type="button" class="btn btn-danger px-4 delete-btn" (click)="confirmDeleteUser()">
+        <i class="fa fa-trash mr-2"></i>Supprimer
+      </button>
+    </div>
+  </div>
+</div>

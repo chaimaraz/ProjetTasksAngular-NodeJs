@@ -1,0 +1,62 @@
+<div class="authincation h-100">
+  <div class="container h-100">
+    <div class="row justify-content-center h-100 align-items-center">
+      <div class="col-md-6">
+        <div class="authincation-content">
+          <div class="row no-gutters">
+            <div class="col-xl-12">
+              <div class="auth-form" >
+                <div class="text-center mb-3">
+                  <a href="index.html"><img src="images/logologin.png" alt=""></a>
+                </div>
+                <h4 class="text-center mb-4 text-white">Connectez-vous à votre compte</h4>
+                <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                  <div class="form-group">
+                    <label class="mb-1 text-white"><strong>Email</strong></label>
+                    <input type="email" class="form-control" formControlName="email" placeholder="exemple@email.com">
+                    <div class="text-danger" *ngIf="loginForm.controls['email'].invalid && loginForm.controls['email'].touched">
+                      <small *ngIf="loginForm.controls['email'].errors?.['required']">Email requis</small>
+                      <small *ngIf="loginForm.controls['email'].errors?.['email']">Format d'email invalide</small>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="mb-1 text-white"><strong>Mot de passe</strong></label>
+                    <input type="password" class="form-control" formControlName="password" placeholder="Mot de passe">
+                    <div class="text-danger" *ngIf="loginForm.controls['password'].invalid && loginForm.controls['password'].touched">
+                      <small *ngIf="loginForm.controls['password'].errors?.['required']">Mot de passe requis</small>
+                    </div>
+                  </div>
+                  <div class="form-row d-flex justify-content-between mt-4 mb-2">
+                    <div class="form-group">
+                      <div class="custom-control custom-checkbox ml-1 text-white">
+                        <input type="checkbox" class="custom-control-input" id="basic_checkbox_1">
+                        <label class="custom-control-label" for="basic_checkbox_1">Se souvenir de moi</label>
+                      </div>
+                    </div>
+                    <div class="form-group">
+                      <a class="text-white" href="javascript:void(0)">Mot de passe oublié?</a>
+                    </div>
+                  </div>
+                  
+                  <div class="alert alert-danger" *ngIf="errorMessage">
+                    {{ errorMessage }}
+                  </div>
+                  
+                  <div class="text-center">
+                    <button type="submit" [disabled]="loginForm.invalid || loading" class="btn bg-white text-primary btn-block">
+                      <span *ngIf="!loading">Connexion</span>
+                      <span *ngIf="loading">Connexion en cours...</span>
+                    </button>
+                  </div>
+                </form>
+                <div class="new-account mt-3">
+                  <p class="text-white">Vous n'avez pas de compte ? <a class="text-white" routerLink="/register">&nbsp; Inscrivez-vous içi</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

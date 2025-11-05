@@ -1,0 +1,34 @@
+<span>
+	<div id="preloader" *ngIf="isLoggedIn">
+	  <div class="sk-three-bounce">
+		<div class="sk-child sk-bounce1"></div>
+		<div class="sk-child sk-bounce2"></div>
+		<div class="sk-child sk-bounce3"></div>
+	  </div>
+	</div>
+  
+	<div id="main-wrapper" >
+	  <app-nav-bar  *ngIf="isLoggedIn"
+	  [isLoggedIn]="isLoggedIn"
+	  [role]="role"
+	  [nom]="nom"
+	  [prenom]="prenom"
+	  (logoutEvent)="logout()">
+	</app-nav-bar>
+  
+	<app-side-bar   *ngIf="isLoggedIn"
+	[isLoggedIn]="isLoggedIn"
+	[role]="role"
+	(logoutEvent)="logout()">
+  </app-side-bar>
+	  <div class="content-body" *ngIf="isLoggedIn">
+		<router-outlet />
+	  </div>
+	</div>
+</span>
+  
+<div class="auth-wrapper" *ngIf="!isLoggedIn">
+	<div class="auth-content">
+		<router-outlet />
+	</div>
+</div>

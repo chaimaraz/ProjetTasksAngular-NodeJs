@@ -1,0 +1,319 @@
+/* Style pour la zone de dépose (droplist) */
+.cdk-drop-list {
+  min-height: 200px;
+  transition: all 0.3s ease;
+}
+
+/* Style pour l'élément en cours de glissement (dragging) */
+.cdk-drag-preview {
+  box-sizing: border-box;
+  border-radius: 4px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  opacity: 0.8;
+  background-color: white;
+}
+
+/* Style pour l'espace réservé pendant le glissement */
+.cdk-drag-placeholder {
+  opacity: 0.4;
+  border: 2px dashed #ccc;
+  border-radius: 4px;
+}
+
+/* Animation pendant le glissement */
+.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* Animation pour la zone de réception */
+.cdk-drop-list-dragging {
+  background-color: rgba(0, 0, 0, 0.04);
+  border: 1px dashed #ccc;
+}
+
+/* Classe pour améliorer l'apparence pendant le survol d'une zone de réception */
+.cdk-drop-list-receiving {
+  background-color: rgba(0, 123, 255, 0.1);
+}
+
+/* Style pour rendre les tickets "cliquables" */
+[cdkDrag] {
+  cursor: move;
+  transition: background-color 0.2s ease;
+}
+
+[cdkDrag]:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* Style pour l'aperçu du drag */
+.drag-preview {
+  padding: 0;
+  background: transparent;
+}
+
+.drag-preview .card {
+  padding: 10px;
+  background-color: white;
+  border-radius: 6px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+  min-width: 200px;
+}
+
+.ticket-content {
+  cursor: pointer;
+}
+
+/* Styles de base pour les tickets */
+.border-bottom.pb-4.mb-4 {
+  position: relative;
+  border: none !important;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  margin-bottom: 16px !important;
+  padding: 21px !important;
+  transition: all 0.2s ease-in-out;
+  background-color: #fff;
+}
+
+.border-bottom.pb-4.mb-4:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.18);
+}
+
+/* Style pour le titre du ticket */
+.ticket-content p.font-w600 {
+  font-size: 1rem;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.ticket-content p.font-w600 a {
+  text-decoration: none;
+  color: #333;
+  display: block;
+  transition: color 0.2s;
+}
+
+.ticket-content p.font-w600 a:hover {
+  color: #3a7bd5;
+}
+
+/* Amélioration des badges de catégorie */
+.btn.btn-sm.rounded-xl {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 30px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: none;
+}
+
+/* Amélioration de la section utilisateur et progression */
+.ticket-content .row {
+  margin-top: 12px;
+}
+
+/* Style pour les avatars utilisateurs */
+ul.users {
+  display: flex;
+  padding-left: 0;
+  margin-bottom: 0;
+  align-items: center;
+}
+
+ul.users li {
+  list-style: none;
+  margin-right: 5px;
+  position: relative;
+}
+
+ul.users li img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Icône de priorité haute */
+ul.users li i.fas.fa-exclamation {
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  background-color: #fff;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dc3545;
+  font-size: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Amélioration de la barre de progression */
+.ticket-content h6.fs-14 {
+  font-size: 0.8rem;
+  margin-bottom: 5px;
+  color: #555;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ticket-content .progress {
+  height: 6px !important;
+  background-color: #e9ecef;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.ticket-content .progress-bar {
+  border-radius: 3px;
+}
+
+/* Animation pour la barre de progression */
+.progress-bar.bg-primary.progress-animated {
+  background: linear-gradient(45deg, #3a7bd5, #00d2ff) !important;
+  background-size: 200% 200% !important;
+  animation: gradientAnimation 2s ease infinite !important;
+}
+
+@keyframes gradientAnimation {
+  0% {background-position: 0% 50%}
+  50% {background-position: 100% 50%}
+  100% {background-position: 0% 50%}
+}
+
+/* Stylisation des tickets selon leur statut */
+#ticketsAFaire .border-bottom.pb-4.mb-4 {
+  border-left: 4px solid #6c757d !important;
+}
+
+#ticketsEnCours .border-bottom.pb-4.mb-4 {
+  border-left: 4px solid #ffc107 !important;
+}
+
+#ticketsTermines .border-bottom.pb-4.mb-4 {
+  border-left: 4px solid #28a745 !important;
+}
+
+/* Style pour l'indicateur d'échéance */
+.border-bottom.pb-4.mb-4::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* Indicateurs de priorité */
+[cdkDrag][cdkDragData] {
+  position: relative;
+}
+
+[cdkDragData*="priorite='HAUTE'"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 12px 12px 0;
+  border-color: transparent #dc3545 transparent transparent;
+}
+
+/* Animation pour l'ajout de nouveaux tickets */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.border-bottom.pb-4.mb-4 {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Style pour les colonnes lorsqu'elles sont utilisées comme cible de drop */
+.cdk-drop-list-receiving .border-bottom.pb-4.mb-4 {
+  opacity: 0.5;
+}
+
+/* Styles pour le modal - conservés tels quels */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-dialog {
+  background-color: white;
+  border-radius: 8px;
+  width: 80%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  z-index: 1001;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.modal-footer {
+  padding: 15px 20px;
+  border-top: 1px solid #dee2e6;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ticket-description {
+  white-space: pre-line;
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 4px;
+}
+
+.comment-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.comment-item:last-child {
+  border-bottom: none;
+}

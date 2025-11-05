@@ -1,0 +1,47 @@
+.createur{
+    color: brown;
+}
+.icon-container {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+  }
+  
+  .icon-haute {
+    background-color: #f44336; 
+  }
+  
+  .icon-moyenne {
+    background-color: #ff9800; 
+  }
+  
+  .icon-faible {
+    background-color: #8bc34a; 
+  }
+
+.titreTicketNotif{
+  color: rgb(43, 42, 42);
+}
+
+.iconeTitre{
+  color: #8bc34a;
+  font-size: 17px;
+}
+
+
+.auth-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 3%;
+}
+
+.auth-content {
+  width: 100%;
+  max-width: 1100px;
+  padding: 20px;
+}
